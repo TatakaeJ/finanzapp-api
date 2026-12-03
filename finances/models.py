@@ -6,5 +6,9 @@ class Category(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     description = models.TextField(blank=True, default='')
 
+    class Meta:
+            verbose_name = 'Category'
+            verbose_name_plural = 'Categories'
+
     def __str__(self):
         return self.name
