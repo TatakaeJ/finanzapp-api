@@ -52,7 +52,7 @@ Para tres acciones sobre gastos (crear, editar solo el monto, borrar), escribe q
 Seria un código 400 ya que se está realizando la petición de manera equivocada.
 
 ## ¿Por qué un DELETE exitoso devuelve 204 y no 200?
-Devuelve un 204 porque fue exitoso y ademas no devuelve un body consigo.
+Devuelve un 204 porque fue exitoso y ademas no devuelve un body consigo. Pero no hay un solo código correcto en DRF la convención es 204 (sin cuerpo) pero no quiere decir que usar 200 este mal.
 
 ## ¿Cuál es la diferencia entre 401 y 403?
 403 es por falta de permisos y 401 es por no tener credenciales validas.
