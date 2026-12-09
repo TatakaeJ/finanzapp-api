@@ -56,3 +56,20 @@ Devuelve un 204 porque fue exitoso y ademas no devuelve un body consigo. Pero no
 
 ## ¿Cuál es la diferencia entre 401 y 403?
 403 es por falta de permisos y 401 es por no tener credenciales validas.
+
+# Prueba de Postman
+## PUT vs PATCH en DRF
+PUT en DRF funciona basado en si es o no un dato requerido, si lo es lo va a necesitar pero si el dato por ejemplo blanck=True se puede dejar vacio y no será requerido por el PUT, y el PATCH funciona perfecto con o sin dato requerido.
+
+## Errores 400 frente a 404
+400 Bad Request se usa al momento de que un dato es requerido y no se está mandando en a petición y el error 404 es cuando no encuentra el registro que se pidió en la petición.
+
+## Idempotencia
+GET, PUT y DELETE son idempotentes ya que a la primera vez que se realiza las siguientes peticiones van a dar el mismo resultado pero POST no es idempotente, siempre que se realiza crea un nuevo registro, en algún momento por alguna razón de que se caiga el servidor por un momento, puede generar dublicados.
+
+## La barra final en las URLs
+En la estructura de DRF la barra o slash final es requerida, sin esta barra al momento de realizar un PUT o PATCH se puede perder el body, pero DJango sabe que esto puede destruir los datos entonces lanza un RunTimeError.
+
+# Comando GIT
+## DEjar de seguir un archivo sin quitarlo del local
+- git rm --cached "archivo"
