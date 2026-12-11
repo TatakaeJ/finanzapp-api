@@ -23,6 +23,40 @@ Sobre un gasto esto metodos hacen lo siguiente:
 ## ¿Qué es JSON y por qué se usa tanto?
 JSON en sus siglas en ingles significa JavaScript Object Notation, es un formato el cual se utiliza para manejar datos por ejemplo los datos personales de un usuiario, hoy en día se usa bastante por su facilidad de manipulación y de lectura.
 
+## Request y response (petición y respuesta)
+Estructura de una Request:
+- Request line: metodo-URL-version
+- Header lines: header field name: value
+- Entity body: Cuerpo dependiendo el metodo ya que no es obligatorio para todos.
+Estructura de una Response:
+- Status line: version-status code-phrase 
+- Header lines: header field name: value
+- Entity body: Cuerpo que debuelve la petición, depende según el código de estado.
+
+Ejemplo de una petición POST con código resultante 201 Created:
+```json
+{
+    "id": 6,
+    "name": "Entretenimiento",
+    "description": "Gastos a la semana en salidas",
+    "created_at": "2026-12-11T18:46:01.517610Z"
+}
+```
+## Interfaz uniforme
+Esto hace que cada parte del proyecto, tanto el cliente como el servidor usen la misma convención al realizar manipulaciones de recursos o algun procedimiento del recurso, y no tengan que inventar protocolos distintos en cada uno y haya una comunicación clara. De esta manera se evita por ejemplo rutas quemadas en el código cliente o tambien se evitan endpoints que no son claros ni practicos para manejar de las dos partes como /getOrder o /updateOrderStatus. Para los que consumen un api conviene la interfaz uniforme ya que pueden reutilizar sun conocimientos y herramientas para poder utilizar el API, de esta manera reduce la friccion técnica y hace que las integraciones sean mucho mas estables.
+
+## Ejemplo JSON de un gasto
+```json
+{
+    "id": 1,
+    "name": "Video Juego",
+    "amount": 76000,
+    "description": "Estaba esperando que estuviera en descuento este juego, God of War",
+    "created_at": "2026-12-02T23:03:54.070745Z",
+    "category": "Entretenimiento",
+    "source_account": "Gustos"
+}
+```
 # Tarea para uno de los bloques de 25 min de los próximos días
 
 Agrega a tus notas las partes de una petición y de una respuesta, y el principio de interfaz uniforme.
@@ -71,5 +105,5 @@ GET, PUT y DELETE son idempotentes ya que a la primera vez que se realiza las si
 En la estructura de DRF la barra o slash final es requerida, sin esta barra al momento de realizar un PUT o PATCH se puede perder el body, pero DJango sabe que esto puede destruir los datos entonces lanza un RunTimeError.
 
 # Comando GIT
-## DEjar de seguir un archivo sin quitarlo del local
+## Dejar de seguir un archivo sin quitarlo del local
 - git rm --cached "archivo"
