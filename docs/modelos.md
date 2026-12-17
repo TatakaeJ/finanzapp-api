@@ -16,9 +16,12 @@ Campos requeridos para el modelo:
 
 Tipos de cuenta (AccountType)
 - Ahorros
-- Banco
+- Tarjeta de credito
 - Billetera digital
 - Efectivo
+
+## Tener en cuenta
+Una tarjeta de crédito no tiene un saldo "a favor", tiene una deuda. ¿Su initial_balance sería negativo?
 
 ## Modelo Transaction
 Campos requeridos para el modelo:
